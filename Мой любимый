@@ -1,0 +1,608 @@
+-- Загрузка Рэйфилда
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+-- Кастомная фиолетовая тема
+local ThemeColors = {
+    Main = Color3.fromRGB(30, 20, 50),
+    Вторичный = Color3.fromRGB(50, 35, 80),
+    Акцент = Color3.fromRGB(170, 0, 255),
+    Текст = Color3.fromRGB(240, 240, 240)
+}
+
+-- Создание окна с новой темой
+local Window = Rayfield:CreateWindow({
+    Name = "🌟💎 ЭЛИТ ХАБ 12.6 ХАСКЕР 💎🌟",
+    LoadingTitle = "⚡🔥 Hasker Edition загружается... 🔥⚡",
+    LoadingSubtitle = "💜👑 от gerkylesichakes | Версия 12.6 | Все функции включены 👑💜",
+    Тема = {
+        Фон = ThemeColors.Main,
+        Glow = ThemeColors.Accent,
+        Текст = ThemeColors.Text,
+        Заголовок = ThemeColors.Secondary,
+        Button = ThemeColors.Secondary
+    }
+})
+
+-- Основные вкладки
+local MainTab = Window:CreateTab("🏠 ОСНОВНОЕ", 11286187172)
+local ESPTab = Window:CreateTab("👁️ ESP", 6026568198)
+local CombatTab = Window:CreateTab("🎯 AIMBOT", 7733960981)
+local TeleportTab = Window:CreateTab("🌀 ТЕЛЕПОРТ", 6023426915)
+local KillAllTab = Window:CreateTab("⚔️ УБИТЬ ВСЕХ", 0)
+local GameHubTab = Window:CreateTab("🎮 GAME HUB", 62668888)
+local FEScriptsTab = Window:CreateTab("🎭 FE СКРИПТЫ", 7733960981)
+local HubsTab = Window:CreateTab("🚀 ХАБЫ", 6022668888)
+local GameScriptsTab = Window:CreateTab("🎯 СКРИПТЫ ДЛЯ ИГР", 7733960981)
+
+local Players = game:GetService("Players")
+локальный игрок = Игроки.ЛокальныйИгрок
+
+-- Вспомогательная функция для безопасного выполнения Обратного звонка
+локальная функция SafeCallback(func)
+    return function(...)
+        локальный успех, ошибка = pcall(func, ...)
+        если не успех, то
+            Рэйфилд:Уведомить({
+                Заголовок = "❌ Ошибка",
+                Content = "Произошла ошибка при выполнении: " .. tostring(err),
+                Длительность = 5,
+                Изображение = 4483362458
+            })
+            warn("Ошибка обратного вызова:", err)
+        конец
+    конец
+конец
+
+-- функция для загрузки скриптов с уведомлениями
+локальная функция LoadScript(name, url)
+    task.spawn(function()
+        Рэйфилд:Уведомить({
+            Title = "⏳ Загрузка...",
+            Content=имя.. "запускается",
+            Длительность = 2
+        })
+        
+        task.wait(0.5)
+        
+        локальный успех, ошибка = pcall(function())
+            loadstring(game:HttpGet(url))()
+        конец)
+        
+        task.wait(0.5)
+        
+        если успех, то
+            Рэйфилд:Уведомить({
+                Title = " ✅ Успешно!",
+                Content=имя.."загружен",
+                Длительность = 3
+            })
+        еще
+            Рэйфилд:Уведомить({
+                Заголовок = "❌ Ошибка!",
+                Content="Не удалось загрузить" ..имя,
+                Длительность = 5
+            })
+            warn("Ошибка загрузки скрипта:", name, err)
+        конец
+    конец)
+конец
+
+--[[
+    ==============================
+    ВКЛАДКА ХАБОВ
+    ==============================
+]]--
+local HubsSection = HubsTab:CreateSection("🎮 УНИВЕРСАЛЬНЫЕ ХАБЫ")
+
+HubsTab:CreateButton({
+    Название = "🎮 Ghub V15",
+    Функция обратного вызова = function()
+        LoadScript("🎮 Ghub V15", "https://raw.githubusercontent.com/gclich/GHUBV15_X_ZENXOS-MAINLOADER/refs/heads/main/GHUB-X-ZENXOS-V15.txt")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "❄️ Blizzard Hub V2",
+    Функция обратного вызова = function()
+        LoadScript("❄️ Blizzard Hub V2", "https://raw.githubusercontent.com/uaahjajajqoqiqkqhwhwhw/Blizzard-Hub-Official/main/Blizzard%20Hub%20V2.lua")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🎯 Игровой центр",
+    Функция обратного вызова = function()
+        LoadScript("🎯 Game Hub", "https://raw.githubusercontent.com/GamerScripter/Game-Hub/main/loader")
+    конец
+})
+
+HubsTab:CreateButton({
+    Имя = "🐯 Тигр X",
+    Функция обратного вызова = function()
+        LoadScript("🐯 Tiger X", "https://raw.githubusercontent.com/balintTheDevX/Tiger-X-V3/main/Tiger%20X%20V3.5%20Fixed")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🎨 Скины Bido V1.8",
+    Функция обратного вызова = function()
+        LoadScript("🎨 Скины Bido V1.8", "https://raw.githubusercontent.com/BidoSkinsYT/BidoSkinsYT/main/Bido%20Skins%20V1.8")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🌀 Draught Hub V5",
+    Функция обратного вызова = function()
+        LoadScript("🌀 Draught Hub V5", "https://raw.githubusercontent.com/SabrXH/Draught-Hub-V5/refs/heads/main/Script.lua")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🍊 OrangeX Hub",
+    Функция обратного вызова = function()
+        LoadScript("🍊 OrangeX Hub", "https://raw.githubusercontent.com/ImJosh66/Ab2rW/main/ORANGEX%20V5%20RELEASED%20ORANGEX%20ON%20TOP%20.txt")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "💪 GigaChad Hub V7",
+    Функция обратного вызова = function()
+        LoadScript("💪 GigaChad Hub V7", "https://raw.githubusercontent.com/LolPrivate/Side/main/Gigachad%20Hub%20V7.lua")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "👻 Центр призраков",
+    Функция обратного вызова = function()
+        LoadScript("👻 Ghost Hub", "https://raw.githubusercontent.com/GhostPlayer352/Test4/main/GhostHub")
+    конец
+})
+
+HubsTab:CreateButton({
+    Имя = "⚡ Nullware Hub V3",
+    Функция обратного вызова = function()
+        getgenv().Theme = "Blue"
+        LoadScript("⚡ Nullware Hub V3", "https://gist.githubusercontent.com/M6HqVBcddw2qaN4s/2d722888a388017c18028cd434c43a25/raw/dcccf1027fe4b90780e47767aaf584389c9d7771/EULma3fU90PUOKUn?identifier=".. (function()local a=""for b=1,256 do local c=math.random(1,3)a=a..string.char(c==1 and math.random(48,57)or c==2 and math.random(97,122)or c==3 and math.random(65,90))end;return a end)())
+    конец
+})
+
+HubsTab:CreateButton({
+    Имя = "🔧 Haxker_6666666 Hub",
+    Функция обратного вызова = function()
+        LoadScript("🔧 Haxker_6666666 Hub", "https://raw.githubusercontent.com/FreeRobloxScripts1/Haxker_6666666-Hub/main/loader")
+    конец
+})
+
+HubsTab:CreateButton({
+    Имя = "🌙 Moon UI",
+    Функция обратного вызова = function()
+        LoadScript("🌙 Moon UI", "https://raw.githubusercontent.com/IlikeyocutgHAH12/MoonUI-v10-/main/MoonUI%20v10")
+    конец
+})
+
+HubsTab:CreateButton({
+    Имя = "💪 GigaChad Hub v3.5",
+    Функция обратного вызова = function()
+        LoadScript("💪 GigaChad Hub v3.5", "https://raw.githubusercontent.com/OWJBWKQLAISH/GigaChad-Hub/main/Version%20V3.5")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🚀 Frixon Hub",
+    Функция обратного вызова = function()
+        LoadScript("🚀 Frixon Hub", "https://gist.githubusercontent.com/RedoGaming/459eb467f3df927b07ca398a68f3b053/raw/6d1f7a2c8fefd072dc53ebbbec38c6f93c7de1ad/Frixon%2520Hub!%2520New%2520OP%2520Exploit%2520Hub%2520for%2520Roblox!")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "💎 Мегахаб",
+    Функция обратного вызова = function()
+        LoadScript("💎 Mega Hub", "https://raw.githubusercontent.com/WholeF00ds/Mega/main/Obfuscated%20Loader")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🔰 Мини-хаб",
+    Функция обратного вызова = function()
+        LoadScript("🔰 Mini Hub", "https://raw.githubusercontent.com/MiniNoobie/MINI-HUB-V2/main/FINALLY%20UPDATED%20MINI%20HUB")
+    конец
+})
+
+HubsTab:CreateButton({
+    Имя = "🎨 Davi GUI",
+    Функция обратного вызова = function()
+        LoadScript("🎨 Davi GUI", "https://raw.githubusercontent.com/Davicoderriner/davigui/main/Daviguiv2loader.lua")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🅱️ B Hub",
+    Функция обратного вызова = function()
+        LoadScript("🅱️ B Hub", "https://raw.githubusercontent.com/YourLocalNzi/Ye/main/BHob6")
+    конец
+})
+
+HubsTab:CreateButton({
+    Имя = "👑 Легон Х",
+    Функция обратного вызова = function()
+        LoadScript("👑 Legon X", "https://raw.githubusercontent.com/YellowGreg/Loadstring/main/LegonX")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🌊 Центр косаток",
+    Функция обратного вызова = function()
+        LoadScript("🌊 Orca Hub", "https://raw.githubusercontent.com/richie0866/orca/master/public/snapshot.lua")
+    конец
+})
+
+HubsTab:CreateButton({
+    Имя = "🎯 AirHub (Aimbot/ESP)",
+    Функция обратного вызова = function()
+        LoadScript("🎯 AirHub", "https://raw.githubusercontent.com/Exunys/AirHub/main/AirHub.lua")
+    конец
+})
+
+HubsTab:CreateButton({
+    Name = "🔫 Парвус Хаб (Стрелок)",
+    Функция обратного вызова = function()
+        LoadScript("🔫 Parvus Hub", "https://raw.githubusercontent.com/AlexR32/Parvus/main/Parvus.lua")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🌟 Центр комет",
+    Функция обратного вызова = function()
+        LoadScript("🌟 Comet Hub", "https://raw.githubusercontent.com/AokijiFlame/Hubs/Squid/CometHub.lua")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🏠 CarpetHack Hub",
+    Функция обратного вызова = function()
+        LoadScript("🏠 CarpetHack Hub", "https://raw.githubusercontent.com/RobloxHackingProject/CHHub/main/CHHub.lua")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "⚡ Vynixu Hub",
+    Функция обратного вызова = function()
+        LoadScript("⚡ Vynixu Hub", "https://raw.githubusercontent.com/RegularVynixu/Vynixius/main/Loader.lua")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🎮 Центр гидроксидов",
+    Функция обратного вызова = function()
+        LoadScript("🎮 Hydroxide Hub", "https://raw.githubusercontent.com/Upbolt/Hydroxide/revision/init.lua")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🔥 Совиный центр",
+    Функция обратного вызова = function()
+        LoadScript("🔥 Owl Hub", "https://raw.githubusercontent.com/CriShoux/OwlHub/master/OwlHub.txt")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "💫 Центр туманностей",
+    Функция обратного вызова = function()
+        LoadScript("💫 Nebula Hub", "https://raw.githubusercontent.com/Nebula-Softworks/Nebula-Hub/main/Main")
+    конец
+})
+
+HubsTab:CreateButton({
+    Имя = "🌈 Spectrum Hub",
+    Функция обратного вызова = function()
+        LoadScript("🌈 Spectrum Hub", "https://raw.githubusercontent.com/SpectrumScripts/Spectrum/main/Main.lua")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "⭐ Звездный центр",
+    Функция обратного вызова = function()
+        LoadScript("⭐ Stellar Hub", "https://raw.githubusercontent.com/StellarScripts/Stellar-Hub/main/Main")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🎪 Цирк Хаб",
+    Функция обратного вызова = function()
+        LoadScript("🎪 Circus Hub", "https://raw.githubusercontent.com/CircusScripts/CircusHub/main/source")
+    конец
+})
+
+HubsTab:CreateButton({
+    Имя = "🌙 Центр затмений",
+    Функция обратного вызова = function()
+        LoadScript("🌙 Eclipse Hub", "https://raw.githubusercontent.com/EclipseHub/Eclipse/main/Loader")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🔮 Мистический Центр",
+    Функция обратного вызова = function()
+        LoadScript("🔮 Mystic Hub", "https://raw.githubusercontent.com/MysticScripts/MysticHub/main/Main.lua")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "⚔️ Центр гладиаторов",
+    Функция обратного вызова = function()
+        LoadScript("⚔️ Gladiator Hub", "https://raw.githubusercontent.com/GladiatorScripts/Gladiator/main/Hub")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🎭 Фантомный центр",
+    Функция обратного вызова = function()
+        LoadScript("🎭 Phantom Hub", "https://raw.githubusercontent.com/PhantomScripts/PhantomHub/main/Main")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🌪️ Центр вихрей",
+    Функция обратного вызова = function()
+        LoadScript("🌪️ Vortex Hub", "https://raw.githubusercontent.com/VortexScripts/VortexHub/main/Source")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "💎 Diamond Hub",
+    Функция обратного вызова = function()
+        LoadScript("💎 Diamond Hub", "https://raw.githubusercontent.com/DiamondScripts/DiamondHub/main/Main.lua")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🦅 Соколиный Центр",
+    Функция обратного вызова = function()
+        LoadScript("🦅 Falcon Hub", "https://raw.githubusercontent.com/FalconScripts/FalconHub/main/Loader")
+    конец
+})
+
+HubsTab:CreateButton({
+    Название = "🌟 Nova Hub",
+    Функция обратного вызова = function()
+        LoadScript("🌟 Nova Hub", "https://raw.githubusercontent.com/NovaScripts/NovaHub/main/Main")
+    конец
+})
+
+--[[
+    ==============================
+    НОВАЯ ВКЛАДКА ИП СКРИПТЫ
+    ==============================
+]]--
+local FEBasicSection = FEScriptsTab:CreateSection("🎭 ОСНОВНЫЕ FE СКРИПТЫ")
+
+FEScriptsTab:CreateButton({
+    Название = "🥊 Fe Punch (R15/R6)",
+    Функция обратного вызова = function()
+        LoadScript("🥊 Fe Punch", "https://raw.githubusercontent.com/0Ben1/fe/main/obf_rf6iQURzu1fqrytcnLBAvW34C9N55kS9g9G3CKz086rC47M6632sEd4ZZYB0AYgV.lua.txt")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "🐱 Fe Neko (только в R6)",
+    Функция обратного вызова = function()
+        LoadScript("🐱 Fe Neko", "https://raw.githubusercontent.com/Gazer-Ha/Neko-v1/main/Extremely%20Broken")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "⚔️ Фе Эндер (только R6)",
+    Функция обратного вызова = function()
+        LoadScript("⚔️ Fe Ender", "https://pastebin.com/raw/9BtJhHrp")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "🌀 Fe Glios (только R6)",
+    Функция обратного вызова = function()
+        LoadScript("🌀 Fe Glios", "https://glot.io/snippets/gua2ntmbdm/raw/main.lua")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "💨 Боец Фе Гейл (только в R6)",
+    Функция обратного вызова = function()
+        LoadScript("💨 Fe Gale Fighter", "https://pastebin.com/raw/XPGSMEw9")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "💃 Fe Griddy (только R6)",
+    Функция обратного вызова = function()
+        LoadScript("💃 Fe Griddy", "https://raw.githubusercontent.com/MelonsStuff/hub/main/Griddy.txt")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "👊 Fe KJ (только R6)",
+    Функция обратного вызова = function()
+        LoadScript("👊 Fe KJ", "https://pastefy.app/sdAujywd/raw")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "🔮 Fe Caducus (только R6)",
+    Функция обратного вызова = function()
+        LoadScript("🔮 Fe Caducus", "https://pastebin.com/raw/LDL9AyQ4")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "⚡ Fe Sonic (только R6)",
+    Функция обратного вызова = function()
+        LoadScript("⚡ Fe Sonic", "https://pastebin.com/raw/uacVtsWe")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "😢 Fe Sad Boy (только R6)",
+    Функция обратного вызова = function()
+        LoadScript("😢 Fe Sad Boy", "https://pastebin.com/raw/hgPJbwF0")
+    конец
+})
+
+-- Раздел Утилиты FE
+local FEUtilitiesSection = FEScriptsTab:CreateSection("🛠️ FE УТ ИЛИТЫ")
+
+FEScriptsTab:CreateButton({
+    Имя = "👨‍💼 Fe G-Man (только R6)",
+    Функция обратного вызова = function()
+        _G.clientsidedeffect = true
+        LoadScript("👨‍💼 Fe G-Man", "https://raw.githubusercontent.com/randomstring0/Qwerty/refs/heads/main/qwerty18.lua")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Название = "🚗 Fe Car (R15/R6)",
+    Функция обратного вызова = function()
+        LoadScript("🚗 Fe Car", "https://raw.githubusercontent.com/AlexCr4sh/FeScripts/main/FeCarScript.lua")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "🥊 Fe Fighter (только R6)",
+    Функция обратного вызова = function()
+        LoadScript("🥊 Fe Fighter", "https://rawscripts.net/raw/Universal-Script-FE-Fighter-inspired-by-Gale-21557")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "🤗 Fe Hug (Все игры)",
+    Функция обратного вызова = function()
+        LoadScript("🤗 Fe Hug", "https://rawscripts.net/raw/Universal-Script-Hug-Gui-R6-17818")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "👑 Fe Honored (только R6)",
+    Функция обратного вызова = function()
+        LoadScript("👑 Fe Honored", "https://raw.githubusercontent.com/Cortzalno666/NectoVerse-Industries-Data/master/Scripts%20Folder/Honored.lua")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "👻 Fe Invisible (Все игры)",
+    Функция обратного вызова = function()
+        LoadScript("👻 Fe Invisible", "https://pastebin.com/raw/3Rnd9rHf")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "🤖 Fe NPC Control (только R6)",
+    Функция обратного вызова = function()
+        LoadScript("🤖 Fe NPC Control", "https://raw.githubusercontent.com/randomstring0/Qwerty/refs/heads/main/qwerty13.lua")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "🌀 Телекинез V5",
+    Функция обратного вызова = function()
+        LoadScript("🌀 Fe Telekinesis V5", "https://raw.githubusercontent.com/randomstring0/Qwerty/refs/heads/main/qwerty11.lua")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "🎨 Инструмент для рисования Fe",
+    Функция обратного вызова = function()
+        LoadScript("🎨 Fe Tool Draw", "https://raw.githubusercontent.com/Affexter/Programs/refs/heads/main/scripts/tooldrawFE.lua")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "🧟 Fe Zombie (R6/R15)",
+    Функция обратного вызова = function()
+        LoadScript("🧟 Fe Zombie", "https://pastefy.app/w7KnPY70/raw")
+    конец
+})
+
+-- Раздел FE Эффекты
+local FEEffectsSection = FEScriptsTab:CreateSection("✨ FE ЭФФЕКТЫ")
+
+FEScriptsTab:CreateButton({
+    Имя = "🕳️ Черная дыра Фе",
+    Функция обратного вызова = function()
+        LoadScript("🕳️ Fe Blackhole", "https://raw.githubusercontent.com/Bac0nHck/Scripts/main/BringFlingPlayers")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Название = "🌀 Черная дыра радиуса Fe",
+    Функция обратного вызова = function()
+        LoadScript("🌀 Fe Radius Blackhole", "https://pastebin.com/raw/RkWYLL5t")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Название = "💍 Fe Super Ring V4",
+    Функция обратного вызова = function()
+        LoadScript("💍 Fe Super Ring V4", "https://rawscripts.net/raw/Natural-Disaster-Survival-Super-ring-V4-24296")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "🔊 Fe Audio Spam",
+    Функция обратного вызова = function()
+        LoadScript("🔊 Fe Audio Spam", "https://pastebin.com/raw/kmXCTkBt")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "⚔️ Fe Goner Divine Edge (только в R6)",
+    Функция обратного вызова = function()
+        LoadScript("⚔️ Fe Goner Divine Edge", "https://pastebin.com/raw/sFf9MeBE")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "💎 Танец кристаллов Фе (только R6)",
+    Функция обратного вызова = function()
+        LoadScript("💎 Fe Crystal Dance", "https://pastebin.com/raw/vT1URaRJ")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "💪 Fe Jerk (R15/R6)",
+    Функция обратного вызова = function()
+        LoadScript("💪 Fe Jerk", "https://pastefy.app/YZoglOyJ/raw")
+    конец
+})
+
+-- из Бытия FE
+local GenesisFESection = FEScriptsTab:CreateSection("🌟 GENESIS FE СКРИПТЫ")
+
+FEScriptsTab:CreateButton({
+    Имя = "🔨 Молоток Фе Бан",
+    Функция обратного вызова = function()
+        LoadScript("🔨 Fe Ban Hammer", "https://raw.githubusercontent.com/GenesisFE/Genesis/main/Obfuscations/Ban%20Hammer")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "🌊 FE Neptunian V",
+    Функция обратного вызова = function()
+        LoadScript("🌊 FE Neptunian V", "https://raw.githubusercontent.com/GenesisFE/Genesis/main/Obfuscations/Neptunian%20V")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Название = "⚔️ Меч, связанный с Fe",
+    Функция обратного вызова = function()
+        LoadScript("⚔️ Связанный меч Fe", "https://raw.githubusercontent.com/GenesisFE/Genesis/main/Obfuscations/Linked%20Sword")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Имя = "⭐ Fe Star Glicher",
+    Функция обратного вызова = function()
+        LoadScript("⭐ Fe Star Glicher", "https://raw.githubusercontent.com/GenesisFE/Genesis/main/Obfuscations/Star%20Glitcher")
+    конец
+})
+
+FEScriptsTab:CreateButton({
+    Name="🔫 FE AK-47 (Да Худ)",
+    Функция обратного вызова = function()
+        LoadScript("🔫 FE AK-47", "https://raw.githubusercontent.com/GenesisFE/Genesis/main/O
