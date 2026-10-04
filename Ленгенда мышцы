@@ -1,0 +1,144 @@
+-- ===== Сервисы =====
+local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+local RS = game:GetService("RunService")
+local VU = game:GetService("VirtualUser")
+local player = Players.LocalPlayer
+
+-- ===== Настройки =====
+local DELAY = 0.1
+local SPEED = 50
+local state = {}
+
+-- ===== Меню =====
+local ok, parent = pcall(function() return (gethui and gethui()) or game:GetService("CoreGui") end)
+if not ok or not parent then parent = player:WaitForChild("PlayerGui") end
+local old = parent:FindFirstChild("MuscleGui")
+if old then old:Destroy() end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "MuscleGui"; gui.ResetOnSpawn = false; gui.Parent = parent
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 200, 0, 260)
+frame.Position = UDim2.new(0, 10, 0.2, 0)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 38)
+frame.BorderSizePixel = 0; frame.Parent = gui
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 12)
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -40, 0, 28); title.Position = UDim2.new(0, 10, 0, 0)
+title.BackgroundTransparency = 1; title.Text = "Muscle Legends"
+title.TextColor3 = Color3.new(1, 1, 1); title.Font = Enum.Font.GothamBold
+title.TextSize = 14; title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = frame
+
+local close = Instance.new("TextButton")
+close.Size = UDim2.new(0, 24, 0, 24); close.Position = UDim2.new(1, -28, 0, 3)
+close.BackgroundTransparency = 1; close.Text = "X"
+close.TextColor3 = Color3.fromRGB(255, 90, 90); close.Font = Enum.Font.GothamBold
+close.TextSize = 14; close.Parent = frame
+close.MouseButton1Click:Connect(function() gui:Destroy() end)
+
+local list = Instance.new("ScrollingFrame")
+list.Size = UDim2.new(1, -16, 1, -36); list.Position = UDim2.new(0, 8, 0, 30)
+list.BackgroundTransparency = 1; list.BorderSizePixel = 0
+list.ScrollBarThickness = 3; list.AutomaticCanvasSize = Enum.AutomaticSize.Y
+list.CanvasSize = UDim2.new(0, 0, 0, 0); list.Parent = frame
+local layout = Instance.new("UIListLayout", list)
+layout.Padding = UDim.new(0, 6)
+
+local function addToggle(text, key, onChange)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, -4, 0, 32)
+	b.BackgroundColor3 = Color3.fromRGB(170, 50, 50)
+	b.Text = text .. ": ВЫКЛ"; b.TextColor3 = Color3.new(1, 1, 1)
+	b.Font = Enum.Font.GothamBold; b.TextSize = 13; b.Parent = list
+	Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
+	b.MouseButton1Click:Connect(function()
+		state[key] = not state[key]
+		b.Text = text .. (state[key] and ": ВКЛ" or ": ВЫКЛ")
+		b.BackgroundColor3 = state[key] and Color3.fromRGB(50, 170, 80) or Color3.fromRGB(170, 50, 50)
+		if onChange then onChange(state[key]) end
+	end)
+end
+
+local dragging, dragStart, startPos
+title.InputBegan:Connect(function(i)
+	if i.UserInputType == Enum.UserInputType.Touch or i.UserInputType == Enum.UserInputType.MouseButton1 then
+		dragging, dragStart, startPos = true, i.Position, frame.Position
+	end
+end)
+UIS.InputChanged:Connect(function(i)
+	if dragging and (i.UserInputType == Enum.UserInputType.Touch or i.UserInputType == Enum.UserInputType.MouseMovement) then
+		local d = i.Position - dragStart
+		frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+	end
+end)
+UIS.InputEnded:Connect(function(i)
+	if i.UserInputType == Enum.UserInputType.Touch or i.UserInputType == Enum.UserInputType.MouseButton1 then dragging = false end
+end)
+-- ===== Скорость =====
+addToggle("Скорость", "speed")
+RS.Heartbeat:Connect(function()
+	local h = getHum()
+	if state.speed and h then h.WalkSpeed = SPEED end
+end)
+
+-- ===== Бесконечный прыжок =====
+addToggle("Беск. прыжок", "ijump")
+UIS.JumpRequest:Connect(function()
+	local h = getHum()
+	if state.ijump and h then h:ChangeState(Enum.HumanoidStateType.Jumping) end
+end)
+
+-- ===== Noclip =====
+addToggle("Noclip", "noclip")
+RS.Stepped:Connect(function()
+	if state.noclip and player.Character then
+		for _, p in ipairs(player.Character:GetDescendants()) do
+			if p:IsA("BasePart") then p.CanCollide = false end
+		end
+	end
+end)
+
+-- ===== FPS-буст =====
+addToggle("FPS буст", "fps", function(on)
+	if not on then return end
+	for _, v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") then v.Material = Enum.Material.SmoothPlastic
+		elseif v:IsA("ParticleEmitter") or v:IsA("Trail") then v.Enabled = false end
+	end
+end)
+-- ===== Скорость =====
+addToggle("Скорость", "speed")
+RS.Heartbeat:Connect(function()
+	local h = getHum()
+	if state.speed and h then h.WalkSpeed = SPEED end
+end)
+
+-- ===== Бесконечный прыжок =====
+addToggle("Беск. прыжок", "ijump")
+UIS.JumpRequest:Connect(function()
+	local h = getHum()
+	if state.ijump and h then h:ChangeState(Enum.HumanoidStateType.Jumping) end
+end)
+
+-- ===== Noclip =====
+addToggle("Noclip", "noclip")
+RS.Stepped:Connect(function()
+	if state.noclip and player.Character then
+		for _, p in ipairs(player.Character:GetDescendants()) do
+			if p:IsA("BasePart") then p.CanCollide = false end
+		end
+	end
+end)
+
+-- ===== FPS-буст =====
+addToggle("FPS буст", "fps", function(on)
+	if not on then return end
+	for _, v in ipairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") then v.Material = Enum.Material.SmoothPlastic
+		elseif v:IsA("ParticleEmitter") or v:IsA("Trail") then v.Enabled = false end
+	end
+end)
